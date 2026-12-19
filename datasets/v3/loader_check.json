@@ -1,0 +1,26 @@
+{
+  "baret_ve_yelek_tespiti_v3_5sinif": {
+    "train": {
+      "images": 2351,
+      "boxes": 13078,
+      "counts": [
+        4391,
+        2822,
+        1523,
+        1811,
+        2531
+      ]
+    },
+    "val": {
+      "images": 200,
+      "boxes": 1424,
+      "counts": [
+        481,
+        294,
+        179,
+        340,
+        130
+      ]
+    }
+  }
+}

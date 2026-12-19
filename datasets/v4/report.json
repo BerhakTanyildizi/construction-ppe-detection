@@ -1,0 +1,61 @@
+{
+  "baret_ve_yelek_tespiti_v4_5sinif": {
+    "splits": {
+      "train": {
+        "images": 3637,
+        "PPE": 797,
+        "person": 6177,
+        "boxes": 18436,
+        "vest": 1839,
+        "helmet": 2912,
+        "no_helmet": 3219,
+        "no_vest": 4289,
+        "background": 8,
+        "SH17": 1890,
+        "SHEL5K": 950
+      },
+      "val": {
+        "images": 200,
+        "PPE": 200,
+        "person": 481,
+        "boxes": 1424,
+        "no_helmet": 179,
+        "no_vest": 130,
+        "vest": 340,
+        "helmet": 294
+      }
+    },
+    "sha256": "28c2f0b2e3771cd181670647260f76c202a7d1a521a93ef95ae78edb6c17052e",
+    "bytes": 1186982203
+  },
+  "sources": {
+    "v2.1_source_v1": 997,
+    "sh17_assisted_torso": 273,
+    "sh17_guided_torso": 280,
+    "sh17_source_vest": 51,
+    "shel_guided_torso": 328,
+    "v2.1_visual_screening": 568,
+    "v2.1_guided_visual_screening": 54,
+    "sh17_v4_positive": 70,
+    "sh17_v4_work": 1150,
+    "sh17_v4_hard_head": 66
+  },
+  "excluded": {
+    "v3_disagreement": 81,
+    "general_context": 1169,
+    "review_unclear_headwear_or_too_small": 9,
+    "review_hard_hat_missing_in_source": 11,
+    "protected_scene": 35
+  },
+  "class_order": [
+    "person",
+    "helmet",
+    "no_helmet",
+    "vest",
+    "no_vest"
+  ],
+  "v3_sha256": "e068b2bf0f27ada1588a6e4f46e6ba74aed47c51f2f70496ff4cf88f362feefe",
+  "candidates_sha256": "5717c97d49182b291d7824910f184c043fc7aad5e68fa66eca2310af38089a3b",
+  "review_sha256": "0f12f21884369ef657e380854b685d3c2299c76bed0ca97fd5e37f0d4c148563",
+  "scene_hash": "33288f0d2946d68e6f1b2ff8bf071a5f6d76833fb4577d1298a736a0e9e0e45c"
+}

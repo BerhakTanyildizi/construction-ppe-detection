@@ -1,0 +1,92 @@
+{
+  "inventory": 14099,
+  "review": {
+    "supplement_sha256": "6e932dedf48f1a8cb20682415c87b6862fe594aca370532f5ddb04545efb2f67",
+    "same_scene_sha256": "65d8a4f20dcf26e715f4c81a6521813aa095ada6b36f1278d83da91438067481",
+    "scene_links": 72,
+    "removed_from_train": {
+      "PPE": 3,
+      "SHEL5K": 22
+    }
+  },
+  "reason": {
+    "source_v1": 997,
+    "same_scene_holdout": 25,
+    "restricted_source": 8099,
+    "head_status_mismatch": 199,
+    "no_confirmed_vest": 3380,
+    "similar": 125,
+    "held_out": 526,
+    "visual_screening": 568,
+    "same_scene_repeat": 27,
+    "guided_visual_screening": 54,
+    "unclear_torso": 26,
+    "ambiguous_geometry": 26,
+    "overlap": 4,
+    "no_person": 19,
+    "unclear_head": 14,
+    "no_head": 2,
+    "second_pass_excluded": 7,
+    "conflict": 1
+  },
+  "post_crop_pairs": 100,
+  "source_flags": {
+    "format": 18,
+    "bounds": 2
+  },
+  "torso_decisions_sha256": "d7290381e48dd8439a7130ee50bc3ad9865f468a83c0a454a2d4fbb1e83885c4",
+  "catalog_sha256": "a46256b5d8d1bf015c2cbff8e559da812ebcea0d95bb2448fc55a4c013ea9d05",
+  "saha_ppe_v2": {
+    "splits": {
+      "train": {
+        "images": 1419,
+        "PPE": 797,
+        "person": 3241,
+        "boxes": 9628,
+        "vest": 1724,
+        "helmet": 2196,
+        "no_helmet": 999,
+        "no_vest": 1468,
+        "background": 8,
+        "SHEL5K": 622
+      },
+      "val": {
+        "images": 200,
+        "PPE": 200,
+        "person": 481,
+        "boxes": 1424,
+        "no_helmet": 179,
+        "no_vest": 130,
+        "vest": 340,
+        "helmet": 294
+      }
+    },
+    "sha256": "ff296c5266b2ba19b46b5389a5255f7809b0af3f7a6295c8645cb5c3e4b40d46",
+    "bytes": 687001552
+  },
+  "saha_baret_3sinif": {
+    "splits": {
+      "train": {
+        "images": 4426,
+        "PPE": 797,
+        "person": 14935,
+        "boxes": 31092,
+        "helmet": 12130,
+        "no_helmet": 4027,
+        "background": 8,
+        "SHEL5K": 3629
+      },
+      "val": {
+        "images": 629,
+        "PPE": 200,
+        "person": 2056,
+        "boxes": 4208,
+        "no_helmet": 540,
+        "helmet": 1612,
+        "SHEL5K": 429
+      }
+    },
+    "sha256": "e8c82431d4eb19ba0b10d8d502c379c00fce6a6baefa756ac8f1fa903e109172",
+    "bytes": 916973076
+  }
+}

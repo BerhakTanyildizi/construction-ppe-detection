@@ -1,0 +1,171 @@
+{
+  "settings": {
+    "images": 443,
+    "set": "shel",
+    "set_text": "SHEL5K validation, never used for training in any package; labelled for person, helmet and no_helmet only",
+    "classes": 3,
+    "device": "0",
+    "batch": 1,
+    "map_conf": 0.001,
+    "map_iou": 0.7,
+    "app_conf": 0.35,
+    "match_iou": 0.5,
+    "note": "Ultralytics val: rect batches, fp32. Latency: model.predict on PIL frames, warm-up excluded."
+  },
+  "runs": [
+    {
+      "model": "v1",
+      "weights": "models/yolo26s_best.pt",
+      "sha256": "ccc93892a47ebad26987cfcab45631389b25468adbb53ee9f5ec52e811f4a5d2",
+      "imgsz": 640,
+      "ultralytics": {
+        "overall": {
+          "precision": 0.794264703607069,
+          "recall": 0.5629381432527953,
+          "map50": 0.6108232495070784,
+          "map50_95": 0.304039606704035
+        },
+        "classes": {
+          "person": {
+            "precision": 0.8384082754252694,
+            "recall": 0.4913946587537092,
+            "map50": 0.6146019347488961,
+            "map50_95": 0.2987451709159153
+          },
+          "helmet": {
+            "precision": 0.8900581182066412,
+            "recall": 0.5529753265602322,
+            "map50": 0.6278160117132391,
+            "map50_95": 0.30619465666205675
+          },
+          "no_helmet": {
+            "precision": 0.6543277171892963,
+            "recall": 0.6444444444444445,
+            "map50": 0.5900518020591001,
+            "map50_95": 0.30717899253413306
+          }
+        }
+      },
+      "operating": {
+        "person": {
+          "tp": 722,
+          "fp": 39,
+          "fn": 963,
+          "precision": 0.9488,
+          "recall": 0.4285,
+          "f1": 0.5904,
+          "missed_as": {
+            "none": 961,
+            "no_helmet": 1,
+            "helmet": 1
+          },
+          "false_on": {
+            "background": 39
+          }
+        },
+        "helmet": {
+          "tp": 680,
+          "fp": 32,
+          "fn": 698,
+          "precision": 0.9551,
+          "recall": 0.4935,
+          "f1": 0.6507,
+          "missed_as": {
+            "none": 668,
+            "no_helmet": 30
+          },
+          "false_on": {
+            "background": 30,
+            "no_helmet": 1,
+            "person": 1
+          }
+        },
+        "no_helmet": {
+          "tp": 256,
+          "fp": 71,
+          "fn": 194,
+          "precision": 0.7829,
+          "recall": 0.5689,
+          "f1": 0.6589,
+          "missed_as": {
+            "none": 193,
+            "helmet": 1
+          },
+          "false_on": {
+            "background": 37,
+            "helmet": 33,
+            "person": 1
+          }
+        },
+        "vest": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "missed_as": {},
+          "false_on": {}
+        },
+        "no_vest": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "missed_as": {},
+          "false_on": {}
+        }
+      },
+      "people": {
+        "helmet": {
+          "matrix": {
+            "missing->missing": 103,
+            "missing->no_person": 145,
+            "missing->seen": 2,
+            "missing->unknown": 49,
+            "seen->missing": 33,
+            "seen->no_person": 585,
+            "seen->seen": 269,
+            "seen->unknown": 179,
+            "unknown->missing": 30,
+            "unknown->no_person": 233,
+            "unknown->seen": 30,
+            "unknown->unknown": 27
+          },
+          "missing_caught": 0.3445,
+          "missing_called_seen": 2,
+          "seen_called_missing": 33,
+          "labelled": {
+            "seen": 1066,
+            "missing": 299,
+            "unknown": 320
+          }
+        },
+        "vest": {
+          "matrix": {
+            "unknown->no_person": 963,
+            "unknown->unknown": 722
+          },
+          "missing_caught": 0.0,
+          "missing_called_seen": 0,
+          "seen_called_missing": 0,
+          "labelled": {
+            "seen": 0,
+            "missing": 0,
+            "unknown": 1685
+          }
+        }
+      },
+      "latency": {
+        "median_ms": 5.8,
+        "p90_ms": 6.2
+      },
+      "sheets": {
+        "missed_no_helmet": "models/eval/errors/v1_shel_v1_640_missed_no_helmet.jpg",
+        "false_no_helmet": "models/eval/errors/v1_shel_v1_640_false_no_helmet.jpg"
+      }
+    }
+  ]
+}

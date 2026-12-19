@@ -1,0 +1,51 @@
+# Saha · what stays out of the repository
+# Rule: code, documentation, evaluation results and the V4 model are tracked;
+# raw data, large files and files without a clear licence are not.
+
+# Python, environments, caches
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.deps/
+.local/
+
+# Raw datasets and built packages (~27 GB, each with its own licence)
+Datas/
+/datasets/**
+!/datasets/**/
+# Only the notes and summaries of each dataset version are tracked
+!/datasets/README.md
+!/datasets/class_balance.png
+!/datasets/*/README.md
+!/datasets/*/report.json
+!/datasets/*/loader_check.json
+!/datasets/ppe_v2/evren_v2_1/README.md
+!/datasets/ppe_v2/evren_v2_1/report.json
+!/datasets/ppe_v2/evren_v2_1/loader_check.json
+
+# Models: only the app's default weights (V4, 19 MB) are tracked
+/models/*.pt
+!/models/yolo26s_v4_best.pt
+/models/yolo26s_best_Dataset*/
+/models/experiments/
+/models/eval/shel_val/
+/models/saha-onizleme.jpg
+/yolo26s_best/
+
+# Local material: test photos, third-party videos, presentation files (Turkish),
+# the unpublished project application and local AI-assistant notes
+/deneme_gorselleri/
+/demo_videolari/
+/sunum/
+/docs/images/local/
+/2209-A_Proje_Onerisi_Doldurulmus.pdf
+/CLAUDE.md
+/.agents/
+/.aws/
+/.codex/
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store

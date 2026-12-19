@@ -1,0 +1,397 @@
+{
+  "settings": {
+    "images": 200,
+    "set": "ppe",
+    "set_text": "Construction-PPE, `datasets/ppe_v1/images/val`",
+    "classes": 5,
+    "device": "0",
+    "batch": 1,
+    "map_conf": 0.001,
+    "map_iou": 0.7,
+    "app_conf": 0.35,
+    "match_iou": 0.5,
+    "note": "Ultralytics val: rect batches, fp32. Latency: model.predict on PIL frames, warm-up excluded."
+  },
+  "runs": [
+    {
+      "model": "v3",
+      "weights": "models/yolo26s_v3_best.pt",
+      "sha256": "d346c2cbdcbbec3793efee107aeddf0dd5d8c180b036e82703ec6e79d50169de",
+      "imgsz": 960,
+      "ultralytics": {
+        "overall": {
+          "precision": 0.9214307579385531,
+          "recall": 0.8106197525136167,
+          "map50": 0.856523520606425,
+          "map50_95": 0.5941621280139167
+        },
+        "classes": {
+          "person": {
+            "precision": 0.933879780833841,
+            "recall": 0.920997920997921,
+            "map50": 0.9540251062395669,
+            "map50_95": 0.7084343943491329
+          },
+          "helmet": {
+            "precision": 0.9581446586673933,
+            "recall": 0.8367346938775511,
+            "map50": 0.8912874999565549,
+            "map50_95": 0.6534010627130862
+          },
+          "no_helmet": {
+            "precision": 0.8015587181003152,
+            "recall": 0.6368715083798883,
+            "map50": 0.7044000691974998,
+            "map50_95": 0.43672584418148575
+          },
+          "vest": {
+            "precision": 0.9810704467165188,
+            "recall": 0.9146023472976073,
+            "map50": 0.942653323106192,
+            "map50_95": 0.7050635028205251
+          },
+          "no_vest": {
+            "precision": 0.9325001853746971,
+            "recall": 0.7438922920151158,
+            "map50": 0.7902516045323112,
+            "map50_95": 0.4671858360053537
+          }
+        }
+      },
+      "operating": {
+        "person": {
+          "tp": 442,
+          "fp": 20,
+          "fn": 39,
+          "precision": 0.9567,
+          "recall": 0.9189,
+          "f1": 0.9374,
+          "missed_as": {
+            "none": 39
+          },
+          "false_on": {
+            "background": 19,
+            "vest": 1
+          }
+        },
+        "helmet": {
+          "tp": 249,
+          "fp": 12,
+          "fn": 45,
+          "precision": 0.954,
+          "recall": 0.8469,
+          "f1": 0.8973,
+          "missed_as": {
+            "none": 43,
+            "no_helmet": 2
+          },
+          "false_on": {
+            "no_helmet": 9,
+            "background": 3
+          }
+        },
+        "no_helmet": {
+          "tp": 116,
+          "fp": 23,
+          "fn": 63,
+          "precision": 0.8345,
+          "recall": 0.648,
+          "f1": 0.7296,
+          "missed_as": {
+            "none": 52,
+            "helmet": 9,
+            "person": 2
+          },
+          "false_on": {
+            "background": 21,
+            "helmet": 2
+          }
+        },
+        "vest": {
+          "tp": 311,
+          "fp": 3,
+          "fn": 29,
+          "precision": 0.9904,
+          "recall": 0.9147,
+          "f1": 0.9511,
+          "missed_as": {
+            "none": 26,
+            "person": 1,
+            "no_vest": 2
+          },
+          "false_on": {
+            "person": 1,
+            "no_vest": 2
+          }
+        },
+        "no_vest": {
+          "tp": 94,
+          "fp": 8,
+          "fn": 36,
+          "precision": 0.9216,
+          "recall": 0.7231,
+          "f1": 0.8103,
+          "missed_as": {
+            "none": 32,
+            "vest": 3,
+            "person": 1
+          },
+          "false_on": {
+            "background": 4,
+            "person": 2,
+            "vest": 2
+          }
+        }
+      },
+      "people": {
+        "helmet": {
+          "matrix": {
+            "missing->missing": 113,
+            "missing->no_person": 11,
+            "missing->seen": 11,
+            "missing->unknown": 34,
+            "seen->missing": 3,
+            "seen->no_person": 10,
+            "seen->seen": 239,
+            "seen->unknown": 21,
+            "unknown->missing": 3,
+            "unknown->no_person": 18,
+            "unknown->seen": 3,
+            "unknown->unknown": 15
+          },
+          "missing_caught": 0.6686,
+          "missing_called_seen": 11,
+          "seen_called_missing": 3,
+          "labelled": {
+            "seen": 273,
+            "missing": 169,
+            "unknown": 39
+          }
+        },
+        "vest": {
+          "matrix": {
+            "missing->missing": 90,
+            "missing->no_person": 15,
+            "missing->seen": 3,
+            "missing->unknown": 13,
+            "seen->missing": 2,
+            "seen->no_person": 7,
+            "seen->seen": 301,
+            "seen->unknown": 21,
+            "unknown->missing": 3,
+            "unknown->no_person": 17,
+            "unknown->seen": 3,
+            "unknown->unknown": 6
+          },
+          "missing_caught": 0.7438,
+          "missing_called_seen": 3,
+          "seen_called_missing": 2,
+          "labelled": {
+            "seen": 331,
+            "missing": 121,
+            "unknown": 29
+          }
+        }
+      },
+      "latency": {
+        "median_ms": 14.0,
+        "p90_ms": 21.3
+      },
+      "sheets": {
+        "missed_no_helmet": "models/eval/errors/v3_v4_ppe_v3_960_missed_no_helmet.jpg",
+        "missed_no_vest": "models/eval/errors/v3_v4_ppe_v3_960_missed_no_vest.jpg",
+        "false_no_helmet": "models/eval/errors/v3_v4_ppe_v3_960_false_no_helmet.jpg",
+        "false_no_vest": "models/eval/errors/v3_v4_ppe_v3_960_false_no_vest.jpg"
+      }
+    },
+    {
+      "model": "v4",
+      "weights": "models/yolo26s_v4_best.pt",
+      "sha256": "c43b131c0e9fbf4f76642419807a3116f84eef2a35b471d2f0db907dfa072fbc",
+      "imgsz": 960,
+      "ultralytics": {
+        "overall": {
+          "precision": 0.9107277238686932,
+          "recall": 0.8191030806862619,
+          "map50": 0.8587864804657546,
+          "map50_95": 0.6330659641959312
+        },
+        "classes": {
+          "person": {
+            "precision": 0.9466043401308092,
+            "recall": 0.9230769230769231,
+            "map50": 0.946823705107027,
+            "map50_95": 0.7812465034033311
+          },
+          "helmet": {
+            "precision": 0.9475229484418948,
+            "recall": 0.8598092430126942,
+            "map50": 0.8913473522101402,
+            "map50_95": 0.7078377720844305
+          },
+          "no_helmet": {
+            "precision": 0.7915697516504067,
+            "recall": 0.6759776536312849,
+            "map50": 0.7405612729499966,
+            "map50_95": 0.4584421547758111
+          },
+          "vest": {
+            "precision": 0.9666879311121281,
+            "recall": 0.9058823529411765,
+            "map50": 0.9396263596110733,
+            "map50_95": 0.741671442437353
+          },
+          "no_vest": {
+            "precision": 0.901253648008227,
+            "recall": 0.7307692307692307,
+            "map50": 0.7755737124505356,
+            "map50_95": 0.4761319482787306
+          }
+        }
+      },
+      "operating": {
+        "person": {
+          "tp": 441,
+          "fp": 12,
+          "fn": 40,
+          "precision": 0.9735,
+          "recall": 0.9168,
+          "f1": 0.9443,
+          "missed_as": {
+            "none": 40
+          },
+          "false_on": {
+            "background": 11,
+            "no_vest": 1
+          }
+        },
+        "helmet": {
+          "tp": 248,
+          "fp": 10,
+          "fn": 46,
+          "precision": 0.9612,
+          "recall": 0.8435,
+          "f1": 0.8986,
+          "missed_as": {
+            "none": 40,
+            "no_helmet": 6
+          },
+          "false_on": {
+            "no_helmet": 6,
+            "background": 4
+          }
+        },
+        "no_helmet": {
+          "tp": 119,
+          "fp": 24,
+          "fn": 60,
+          "precision": 0.8322,
+          "recall": 0.6648,
+          "f1": 0.7391,
+          "missed_as": {
+            "none": 52,
+            "helmet": 6,
+            "person": 2
+          },
+          "false_on": {
+            "background": 18,
+            "helmet": 6
+          }
+        },
+        "vest": {
+          "tp": 310,
+          "fp": 4,
+          "fn": 30,
+          "precision": 0.9873,
+          "recall": 0.9118,
+          "f1": 0.948,
+          "missed_as": {
+            "none": 25,
+            "no_vest": 4,
+            "person": 1
+          },
+          "false_on": {
+            "no_vest": 4
+          }
+        },
+        "no_vest": {
+          "tp": 93,
+          "fp": 7,
+          "fn": 37,
+          "precision": 0.93,
+          "recall": 0.7154,
+          "f1": 0.8087,
+          "missed_as": {
+            "none": 30,
+            "vest": 4,
+            "person": 3
+          },
+          "false_on": {
+            "vest": 5,
+            "background": 1,
+            "person": 1
+          }
+        }
+      },
+      "people": {
+        "helmet": {
+          "matrix": {
+            "missing->missing": 114,
+            "missing->no_person": 13,
+            "missing->seen": 7,
+            "missing->unknown": 35,
+            "seen->missing": 6,
+            "seen->no_person": 9,
+            "seen->seen": 237,
+            "seen->unknown": 21,
+            "unknown->missing": 1,
+            "unknown->no_person": 18,
+            "unknown->seen": 2,
+            "unknown->unknown": 18
+          },
+          "missing_caught": 0.6746,
+          "missing_called_seen": 7,
+          "seen_called_missing": 6,
+          "labelled": {
+            "seen": 273,
+            "missing": 169,
+            "unknown": 39
+          }
+        },
+        "vest": {
+          "matrix": {
+            "missing->missing": 84,
+            "missing->no_person": 14,
+            "missing->seen": 4,
+            "missing->unknown": 19,
+            "seen->missing": 4,
+            "seen->no_person": 8,
+            "seen->seen": 300,
+            "seen->unknown": 19,
+            "unknown->no_person": 18,
+            "unknown->seen": 3,
+            "unknown->unknown": 8
+          },
+          "missing_caught": 0.6942,
+          "missing_called_seen": 4,
+          "seen_called_missing": 4,
+          "labelled": {
+            "seen": 331,
+            "missing": 121,
+            "unknown": 29
+          }
+        }
+      },
+      "latency": {
+        "median_ms": 14.1,
+        "p90_ms": 20.4
+      },
+      "sheets": {
+        "missed_no_helmet": "models/eval/errors/v3_v4_ppe_v4_960_missed_no_helmet.jpg",
+        "missed_no_vest": "models/eval/errors/v3_v4_ppe_v4_960_missed_no_vest.jpg",
+        "false_no_helmet": "models/eval/errors/v3_v4_ppe_v4_960_false_no_helmet.jpg",
+        "false_no_vest": "models/eval/errors/v3_v4_ppe_v4_960_false_no_vest.jpg"
+      }
+    }
+  ]
+}

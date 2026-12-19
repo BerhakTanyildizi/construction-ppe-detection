@@ -1,0 +1,50 @@
+{
+  "baret_ve_yelek_tespiti_v3_5sinif": {
+    "splits": {
+      "train": {
+        "images": 2351,
+        "PPE": 797,
+        "person": 4391,
+        "boxes": 13078,
+        "vest": 1811,
+        "helmet": 2822,
+        "no_helmet": 1523,
+        "no_vest": 2531,
+        "background": 8,
+        "SH17": 604,
+        "SHEL5K": 950
+      },
+      "val": {
+        "images": 200,
+        "PPE": 200,
+        "person": 481,
+        "boxes": 1424,
+        "no_helmet": 179,
+        "no_vest": 130,
+        "vest": 340,
+        "helmet": 294
+      }
+    },
+    "sha256": "e068b2bf0f27ada1588a6e4f46e6ba74aed47c51f2f70496ff4cf88f362feefe",
+    "bytes": 861301073
+  },
+  "sources": {
+    "v2.1_source_v1": 997,
+    "sh17_assisted_torso": 273,
+    "sh17_guided_torso": 280,
+    "sh17_source_vest": 51,
+    "shel_guided_torso": 328,
+    "v2.1_visual_screening": 568,
+    "v2.1_guided_visual_screening": 54
+  },
+  "class_order": [
+    "person",
+    "helmet",
+    "no_helmet",
+    "vest",
+    "no_vest"
+  ],
+  "base_sha256": "ff296c5266b2ba19b46b5389a5255f7809b0af3f7a6295c8645cb5c3e4b40d46",
+  "scene_hash": "33288f0d2946d68e6f1b2ff8bf071a5f6d76833fb4577d1298a736a0e9e0e45c",
+  "review_hash": "6784b8d577c9dcd5ccef56ecc6cc087ede8745e909a161c1bf8b6d219dd6683a"
+}

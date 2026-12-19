@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Saha • Helmet and vest check</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23c5ff67'/%3E%3Cpath d='M7 26h26v4H7zM10 26v-4q0-8 7-10m6 0q7 2 7 10v4M17 20V10h6v10' fill='none' stroke='%23102022' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="#102022" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect width="40" height="40" rx="11" stroke="none" fill="#c5ff67"/><path d="M7 26h26v4H7zM10 26v-4q0-8 7-10m6 0q7 2 7 10v4M17 20V10h6v10"/></svg>Saha</div>
+<nav><button id="analyze" class="active">Analyse</button><button id="review">Label review</button></nav>
+<div class="local" id="modelTag"><i></i> Local · loading model…</div></div></header>
+<main class="wrap">
+<section class="heading"><div><h1 id="title">Helmet and vest check</h1><div id="hint">Open a photo or video. Files never leave this computer.</div></div>
+<button id="upload" class="primary">Open file</button><input id="file" hidden type="file" accept="image/*,video/*"></section>
+<div class="grid">
+<div class="stage" id="stage">
+<div id="screen"><video id="video" playsinline muted tabindex="-1" aria-hidden="true"></video><canvas id="canvas"></canvas><div id="liveBadge" hidden><i></i><span></span></div><div id="busy" role="status">Preparing image…</div></div>
+<div id="videoBar" class="bar" hidden><button id="play" class="primary">Play</button><input type="range" id="seek" min="0" max="1" value="0" step=".01" aria-label="Video position"><span id="clock"></span></div>
+<div class="bar"><strong id="filename">Example 3</strong><span id="meta"></span><button id="full">Full screen</button></div>
+<div class="bar" id="legend"><span><i class="k-ok"></i>Person: OK</span><span><i class="k-miss"></i>Person: missing PPE</span><span><i class="k-unk"></i>Person: uncertain</span><span><i class="e1"></i>Helmet</span><span><i class="e2"></i>No helmet</span><span><i class="e3"></i>Vest</span><span><i class="e4"></i>No vest</span></div>
+<div class="bar" id="examples">Examples <button data-ex="0">01</button><button data-ex="1">02</button><button data-ex="2">03</button><button class="end" id="savePng">Save frame</button></div>
+<div id="move" class="bar" hidden><button id="prev">Previous</button><span id="index"></span><button id="next">Next</button></div>
+</div>
+<aside id="results">
+<div class="tiles"><div><b id="count">0</b><span>People</span></div><div><b id="noHelmet">0</b><span>No helmet</span></div><div><b id="noVest">0</b><span>No vest</span></div></div>
+<div class="person head"><span>#</span><span>Helmet</span><span>Vest</span></div>
+<div id="people"></div>
+<div class="settings">
+<label class="row">Confidence threshold <output id="percent">35%</output></label>
+<input id="conf" type="range" min="10" max="90" value="35" step="5" aria-label="Confidence threshold">
+<label class="row"><span>Equipment boxes</span><input id="boxes" type="checkbox" checked></label>
+<label class="row" title="Is the helmet on the head and does the vest cover the torso? Checked with YOLO26s-pose keypoints"><span>Pose check</span><input id="pose" type="checkbox"></label>
+<button class="wide" id="json">Download result (JSON)</button>
+</div>
+</aside>
+<aside id="editor" hidden>
+<h2>Check the five classes</h2>
+<p>Source boxes are solid, model proposals dashed. Drag to draw a missing box. Delete a wrong box and draw it again.</p>
+<select id="category" aria-label="Class of the new box"></select>
+<div id="boxlist"></div>
+<div id="state"></div>
+<button class="wide primary" id="approve">Approve all labels</button>
+<button class="wide" id="skip">Exclude from training</button>
+<button class="wide" id="export">Build YOLO ZIP</button>
+<p id="zip" role="status"></p>
+</aside></div>
+<footer><strong id="version">Saha</strong> <span id="note">Compare the results with the image. “OK” is a position-based estimate and cannot reliably tell a carried item from a worn one. In video, a status is the majority of the last second. Person numbers are temporary and are not identities.</span></footer>
+</main>
+<script src="/static/live.js"></script><script src="/static/app.js"></script></body></html>
