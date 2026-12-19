@@ -42,7 +42,7 @@ Pilot model (V1) versus the final model (V4) on the same 200 validation images:
 ## 🚀 Quick start
 
 ```bash
-git clone <repo-url> saha && cd saha
+git clone https://github.com/BerhakTanyildizi/construction-ppe-detection.git saha && cd saha
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ./run.sh
